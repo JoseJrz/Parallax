@@ -1,0 +1,266 @@
+body {
+    margin: 0;
+    background-color: black; /*MODIFICADO*/
+}
+
+img {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#parallax-container {
+    position: relative;
+    height: 100vh;
+    overflow: hidden;
+
+
+}
+
+/*FONDO*/
+#layer1 {
+    position: absolute;
+    z-index: 1;
+    background-image: url('Img/Fondo-01.jpg');
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* AGREGADO */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    filter: contrast(140%) brightness(0.7) blur(2px);
+    animation: profundidadPro 12s ease-in-out infinite alternate;}
+
+
+@keyframes profundidadPro {
+    0% {
+        scale: 1;
+        filter: brightness(0.6) contrast(100%) blur(2px);
+    }
+    100% {
+        scale: 1.15;
+        filter: brightness(0.9) contrast(140%) blur(6px);
+    }
+}
+
+/*PERSONAJE*/
+#layer2 {
+    position: absolute;
+    z-index: 3;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    animation: aparecer 0.8s ease-out forwards;
+}
+
+@keyframes aparecer {
+    0% {
+        opacity: 0;
+        filter: blur(10px) brightness(1.5);
+    }
+    100% {
+        opacity: 1;
+        filter: blur(0) brightness(1);
+    }
+}
+
+/*LETRAS*/
+#layer3 {
+    position: absolute;
+    z-index: 4;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    animation: entradaLetras 0.5s ease-out forwards, brilloLetras 3s ease-in-out infinite;
+}
+
+@keyframes entradaLetras {
+    0% {
+        opacity: 0;
+        transform: translateY(-300px) scale(0.6);
+        filter: blur(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(-4px) scale(0.8);
+        filter: blur(0px);
+    }
+}
+
+@keyframes brilloLetras {
+    0% {
+        filter: brightness(1) drop-shadow(0px 0px 5px red);
+    }
+    50% {
+        filter: brightness(1.6) drop-shadow(0px 0px 25px red);
+    }
+    100% {
+        filter: brightness(1) drop-shadow(0px 0px 5px red);
+    }
+}
+
+
+/*NIEBLA*/
+#layer4 {
+    position: absolute;
+    z-index: 5;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    pointer-events: none;
+    opacity: 0.6;
+    filter: drop-shadow(0px 0px 10px red) saturate(400%);
+    animation: nieblaAtmosferica 3s ease-in-out infinite;
+}
+
+@keyframes nieblaAtmosferica {
+    0%, 100% {
+        opacity: 0.4;
+        transform: scale(1);
+        filter: drop-shadow(0px 0px 10px red) saturate(250%) blur(5px);
+    }
+    50% {
+        opacity: 0.7;
+        transform: scale(1.05); 
+        filter: drop-shadow(0px 0px 25px red) saturate(450%) blur(2px);
+    }
+}
+
+.completo {
+    width: 100%;
+    height: 100%;
+}
+
+.contenido {
+    padding: 100px 50px;
+    background-color: rgb(0, 0, 0);
+    text-align: center;
+    min-height: 500px;
+}
+
+/*TABLET*/
+@media (max-width: 1024px) {
+    #parallax-container {
+        height: 80vh; 
+    }
+
+    #layer2 img {
+        width: 85%; 
+        height: auto;
+    }
+
+    @keyframes entradaLetras {
+        0% {
+            opacity: 0;
+            transform: translateY(-200px) scale(0.5); 
+            filter: blur(8px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0px) scale(0.7); 
+            filter: blur(0px);
+        }
+    }
+
+    #layer4 {
+        opacity: 0.5;
+        filter: drop-shadow(0px 0px 8px red) saturate(200%);
+    }
+
+    @keyframes nieblaAtmosferica {
+        0%,100% {
+                opacity: 0.8;
+                transform: scale(1);
+                filter: drop-shadow(0px 0px 5px red) blur(3px);
+            }
+            50% {
+                opacity: 0.9;
+                transform: scale(1.03);
+                filter: drop-shadow(0px 0px 15px red) blur(1px);
+            }
+        }
+    .contenido {
+        padding: 60px 30px;
+    }
+}
+
+/*MOVIL*/
+@media (max-width: 768px) {
+    #parallax-container {
+        height: 100vh;
+    }
+    #layer4 {
+        width: 150%; 
+        height: 150%;
+        top: -25%; 
+        left: -25%;
+        opacity: 09;
+        filter: drop-shadow(0px 0px 15px red) saturate(400%);
+        animation: nieblaAtmosferica 3s ease-in-out infinite;
+    }
+
+    @keyframes nieblaAtmosferica {
+        0%, 100% {
+            opacity: 0.5;
+            transform: scale(1);
+            filter: drop-shadow(0px 0px 12px red) saturate(300%) blur(4px);
+        }
+        50% {
+            opacity: 0.8;
+            transform: scale(1.1); 
+            filter: drop-shadow(0px 0px 30px red) saturate(500%) blur(2px);
+        }
+    }
+    #layer2 img {
+        width: 200%; 
+        height: auto;
+        max-width: none;
+        margin-bottom: 90px;
+    }
+    #layer3 {
+        animation: entradaLetrasMovil 0.5s ease-out forwards, brilloLetras 3s ease-in-out infinite;    }
+        
+    #layer3 img{
+        width: 190%;
+    }
+    @keyframes entradaLetrasMovil {
+        0% {
+            opacity: 0;
+            transform: translateY(-200px) scale(0.6);
+            filter: blur(8px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(-20px) scale(0.8); 
+            filter: blur(0px);
+        }
+    }
+    #layer1 {
+        filter: contrast(150%) brightness(0.7) blur(2px);
+    }
+}
